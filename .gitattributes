@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+# Preserve the exact bytes used for recorded evaluation-source hashes.
+skill/SKILL.md -text
+eval/cases.json -text
+eval/run_evaluation.py -text
+tools/schedule_math.py -text
+eval/response_format.txt -text
+config/eval_config.json -text

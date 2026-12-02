@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.gguf
+*.safetensors
+*.bin
+__pycache__/
+*.pyc
+.venv/
+work/
