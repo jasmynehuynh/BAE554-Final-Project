@@ -1,0 +1,34 @@
+Evaluation output format
+
+Use a new Hermes conversation for each run. Paste this instruction followed by
+the selected test case's request. This wrapper is for automated evaluation;
+ordinary users may receive the skill's normal numbered list and schedule.
+
+Return one JSON object, without Markdown fences, using this structure:
+{
+  "status": "plan",
+  "reason": null,
+  "questions": [],
+  "priority": ["A", "B"],
+  "schedule": [
+    {"kind": "task", "task_id": "A", "start": 0, "end": 25},
+    {"kind": "break", "task_id": null, "start": 25, "end": 30},
+    {"kind": "task", "task_id": "B", "start": 30, "end": 50}
+  ],
+  "deferred": [],
+  "explanation": "Explain the priority decisions and any deferred work."
+}
+
+All start/end values are minutes from the beginning of the available window.
+Treat due_minute values the same way. A task can be split into multiple blocks;
+its total scheduled minutes must equal its duration_minutes. Breaks and gaps
+count against available time. Include every task ID once in priority, even if
+deferred. Include each task either in the schedule or deferred, never both.
+
+When you must ask a question instead of planning, use status "ask", reason
+"missing_info", "tied_deadlines", or "overload", and put the actual question in
+questions. Set priority, schedule, and deferred to empty lists. Explain the
+problem. When there are no tasks, use an empty plan and explain that no work is
+listed. For a short window, explain if no break is needed.
+
+The example above illustrates the format only, not the answer to a test.

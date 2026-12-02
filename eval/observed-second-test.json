@@ -1,0 +1,20 @@
+{
+  "kind": "user_reported_manual_observation",
+  "test": "Two-task 90-minute scheduling smoke test",
+  "provenance": "Response pasted by the user. The explicit skill command was recommended before this response; its execution and skill-loading activity have not been independently verified.",
+  "source_response": "observed-second-response.txt",
+  "model": null,
+  "temperature": null,
+  "skill_loaded": "unverified",
+  "evaluation_protocol": "Manual review; not a structured repeated evaluation run or full exported trace.",
+  "manual_result": "pass for scheduling and priority constraints",
+  "observations": [
+    "Homework scheduled 0-40 for the requested 40 minutes, before its minute-60 deadline.",
+    "Break scheduled 40-55 for 15 minutes.",
+    "Reading scheduled 55-80 for the requested 25 minutes.",
+    "Blocks do not overlap and fit within 90 minutes, leaving 10 minutes unused.",
+    "Both tasks are included, with homework ranked first and no deferrals needed."
+  ],
+  "comparison_limits": "The earlier response had inconsistent buffer arithmetic. This response has a valid schedule. No skill file revision occurred between these observations, and actual prompts/settings/tool activity are not verified; do not claim a measured improvement caused by a code or skill change.",
+  "next_test": "Test an impossible workload to verify that the agent asks a person rather than creating a schedule that cannot fit."
+}

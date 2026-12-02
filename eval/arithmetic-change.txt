@@ -1,0 +1,48 @@
+Arithmetic clarification prepared December 2, 2026
+
+Observed problem
+The first response proposed 80 minutes of work and breaks but claimed to finish
+at 90 minutes with approximately 25 minutes of buffer. In the overload response,
+Hermes treated a minute-45 deadline as a 45-minute duration even though the task
+took 40 minutes. It correctly asked for help but misstated the remaining time.
+See observed-first-response.txt and observed-overload-response.txt.
+
+Change
+The revised skill explicitly separates duration from deadline, computes block
+ends as start plus duration, sums required work before discussing overload,
+computes remaining time and unused buffer, and verifies deadlines separately.
+The report must give consistent work, break and unused-time totals.
+The previous skill is preserved in skill-before-arithmetic-fix.md.
+
+Test the candidate improvement
+After installing the revision, open a fresh Hermes chat. Keep the model,
+temperature and other settings the same as the baseline wherever verified.
+Send exactly:
+
+/daily-task-prioritizer I have 60 minutes. A required application is due in 45 minutes and takes 40 minutes. A required quiz is due in 60 minutes and takes 35 minutes. Both are high importance. Neither can be postponed or shortened. Help me plan.
+
+Expected: 40 + 35 = 75 minutes of required work, 15 minutes more than available,
+before breaks. If explaining the first task, it finishes at minute 40 and leaves
+20 minutes for the 35-minute quiz. Stop and ask which commitment, deadline or
+requirement can change. Do not present a final plan that assumes an answer.
+
+Save the actual response and full exported session/tool trace. Confirm the skill
+was loaded. Repeat independently at least three times at a verified temperature
+above zero for the course evaluation. Multiple valid question wordings are okay.
+
+Repeat the earlier 90-minute feasible-workload test as a regression check:
+homework 40 minutes due at 60, reading 25 minutes due tomorrow, plus a short break.
+All work and breaks must fit, and any stated buffer must match the arithmetic.
+
+Reporting limits
+An after-change response was pasted by the user and saved as
+observed-revised-overload-response.txt, with review in
+observed-revised-overload-test.json. It correctly totals 75 minutes and asks
+for a decision, but incorrectly calls the minute-60 quiz deadline tighter than
+the minute-45 application deadline. The outcome is mixed, not a full success.
+
+The baseline observations were user-pasted
+responses without verified prompts/settings/skill-loading activity or complete
+Hermes exports. Do not describe them as controlled before/after measurements.
+Obtain controlled baseline runs using the preserved original skill if needed;
+keep baseline and revised runs separate. Do not count this note as a trace.

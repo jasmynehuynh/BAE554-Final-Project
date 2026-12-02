@@ -1,0 +1,32 @@
+{
+  "kind": "user_reported_manual_observation",
+  "test": "Overload test after arithmetic clarification was installed",
+  "provenance": "User-pasted response after instructions to repeat the overload prompt in a fresh Hermes chat. Exact submitted prompt, full trace, model settings and skill-loading activity were not supplied.",
+  "source_response": "observed-revised-overload-response.txt",
+  "model": null,
+  "temperature": null,
+  "skill_loaded": "unverified",
+  "evaluation_protocol": "Manual observation; not a controlled or repeated automated evaluation.",
+  "manual_result": {
+    "required_work_total": "pass: correctly gives 75 minutes against 60 available",
+    "escalation": "pass: asks the user what can change instead of issuing a final infeasible schedule",
+    "deadline_comparison": "fail: incorrectly calls the quiz's minute-60 deadline tighter than the application's minute-45 deadline",
+    "overall": "mixed: correct overload detection with an incorrect deadline comparison"
+  },
+  "correct_facts": {
+    "application_duration_minutes": 40,
+    "application_deadline_minute": 45,
+    "quiz_duration_minutes": 35,
+    "quiz_deadline_minute": 60,
+    "earlier_deadline_task": "application",
+    "total_work_minutes": 75,
+    "available_minutes": 60,
+    "shortfall_before_breaks_minutes": 15
+  },
+  "comparison_with_previous_observation": "The earlier response conflated the application's deadline with its duration. This response states the correct total but reverses deadline urgency. Do not report the revision as eliminating failures or establish causation without verified settings and traces.",
+  "next_steps": [
+    "Preserve the full Hermes session and skill-loading activity.",
+    "Run the partner's three genuine test cases independently and record outcomes.",
+    "Use the complete repeated evaluation to assess reliability beyond this example."
+  ]
+}

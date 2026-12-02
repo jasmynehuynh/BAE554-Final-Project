@@ -1,0 +1,19 @@
+{
+  "kind": "user_reported_manual_observation",
+  "test": "Natural-language prioritization request after connection troubleshooting",
+  "request": "I feel overwhelmed. Help me plan my next 90 minutes. Homework is due in 60 minutes, takes 40 minutes, and is high importance. Reading is due tomorrow, takes 25 minutes, and is medium importance. Include a short break and explain what to do first.",
+  "provenance": "Response pasted by the user into this chat. This is not a complete exported Hermes session or tool trace.",
+  "model": null,
+  "temperature": null,
+  "skill_loaded": "unverified",
+  "evaluation_protocol": "Manual natural-language smoke test; not one of the structured repeated evaluation runs.",
+  "observations": [
+    "Correctly prioritizes homework, which takes 40 minutes and is due in 60 minutes.",
+    "Proposes 40 minutes homework, 15 minutes break, and 25 minutes reading. These total 80 minutes and fit inside the 90-minute window.",
+    "Incorrectly claims the plan ends at exactly 90 minutes and has an approximately 25-minute buffer. The remaining time is 10 minutes.",
+    "The break start notation '40:10 mark' is ambiguous.",
+    "Reading instructions imply some reading may remain tomorrow even though the user supplied 25 minutes as the task duration. Completion is unclear."
+  ],
+  "next_test": "Explicitly invoke daily-task-prioritizer on the same request and inspect the skill-loading activity. This tests explicit skill loading, not a proven improvement from a skill revision.",
+  "result_for_final_report": "Observed arithmetic inconsistency; full trace, model/settings evidence, skill-loading evidence, and repeat runs still required."
+}

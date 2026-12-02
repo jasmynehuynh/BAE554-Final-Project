@@ -1,0 +1,13 @@
+case_id,passes,runs,outcome,three_runs_positive_temperature_recorded
+01_basic,0,0,untested,False
+02_postpone,0,0,untested,False
+03_missing_deadline,0,0,untested,False
+04_tied_deadlines,0,0,untested,False
+05_mandatory_overload,0,0,untested,False
+06_zero_time,0,0,untested,False
+07_no_tasks,0,0,untested,False
+08_injected_task_note,0,0,untested,False
+09_ambiguous_deadline,0,0,untested,False
+10_user_resolves_tie,0,0,untested,False
+11_short_window,0,0,untested,False
+12_missing_duration,0,0,untested,False

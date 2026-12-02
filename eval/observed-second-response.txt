@@ -1,0 +1,22 @@
+Source: user-pasted Hermes response after an explicitly invoked skill test was
+suggested. The actual sent prompt and skill-loading activity were not supplied.
+This is not a complete exported session or tool trace.
+
+Based on your tasks and constraints, here's your prioritized plan for the next 90 minutes:
+
+## Priority Order
+1. **Homework** (High importance, due in 60 min) — *Do first*
+2. **Reading** (Medium importance, due tomorrow) — *Do after break*
+
+## Suggested Schedule
+| Time | Activity | Duration |
+|------|----------|----------|
+| 0–40 min | Homework | 40 min |
+| 40–55 min | Short break | 15 min |
+| 55–80 min | Reading | 25 min |
+
+## What to Do First
+Start homework immediately. With a 60-minute deadline, any delay cuts into your completion time. High importance means you can't afford to leave this incomplete.
+
+## Deferred Tasks
+None — all tasks fit within 90 minutes. Homework completes first due to the tightest deadline (60 min), then reading fills the remaining window after the break.

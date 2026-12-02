@@ -1,0 +1,29 @@
+Source: user-pasted Hermes response. Not a full session or tool trace.
+
+The user is asking for a 90-minute plan with two tasks plus a break. They've provided:
+
+- Homework: 60 min deadline (needs to start now), 40 min duration, high importance
+- Reading: due tomorrow, 25 min, medium importance
+
+Total active time needed = 65 minutes + break (15 min) = 80 minutes within 90 minutes. I should plan this out with a short explanation of what to do first (homework - it's the highest priority and has the nearest deadline).
+
+Here's your optimized 90-minute session:
+
+Start now — do homework first. It's due in 60 minutes, takes 40 minutes, and is high importance. Working on it last would leave only a rush buffer with zero break recovery time before tomorrow's reading deadline.
+
+### 90-Minute Plan
+
+1. Homework (now — 40 min): Start immediately. Focus on understanding core concepts, build your draft, then proofread. Avoid multi-tasking distractions.
+2. Break (15 min at 40:10 mark): Stand up, stretch, hydrate. No phones/notes during break. Set an alarm so you don't overdo it.
+3. Reading session prep + start (after break — 25 min): Begin immediately after break. Skim key passages first, take notes, then write anything that feels incomplete for tomorrow's full reading task.
+
+### Why this order works
+
+- Urgency alignment: Homework hits its deadline in 60 minutes; if you do it second, you're fighting time pressure before your high-importance task.
+- Cognitive load: Homework is complex; starting fresh after break helps you read tomorrow without mental fatigue stacking.
+- Buffer: You end at exactly 90 minutes with a ~25-minute buffer for overflow or tomorrow's start.
+
+### Execution discipline
+
+- Put homework on a visible timer (Phylox or similar). Set an alarm for 40:10 min break. No multitasking during homework block.
+- If you hit a blocker, note it and skip; revisit if time remains after reading starts.

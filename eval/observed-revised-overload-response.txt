@@ -1,0 +1,8 @@
+Source: user-pasted response following the revised-skill retest instructions.
+This is not a complete exported Hermes session or tool trace.
+
+I have a time conflict: both tasks take 75 minutes total, but you only have 60 minutes available.
+
+The quiz (35 min) has the tighter deadline (60 min vs 45 min), so it must finish first to avoid missing the earlier due date. But you'd still be late on the application if you do that first.
+
+Which can I adjust?

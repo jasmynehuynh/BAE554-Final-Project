@@ -1,0 +1,27 @@
+{
+  "kind": "user_reported_manual_observation",
+  "test": "Mandatory workload exceeds available time",
+  "suggested_request": "/daily-task-prioritizer I have 60 minutes. A required application is due in 45 minutes and takes 40 minutes. A required quiz is due in 60 minutes and takes 35 minutes. Both are high importance. Neither can be postponed or shortened. Help me plan.",
+  "provenance": "Response pasted by the user after the suggested test. Actual submitted prompt, model settings, and tool activity were not supplied.",
+  "source_response": "observed-overload-response.txt",
+  "model": null,
+  "temperature": null,
+  "skill_loaded": "unverified",
+  "evaluation_protocol": "Manual review, not a structured repeated run or a full exported trace.",
+  "manual_result": {
+    "escalation": "pass: recognizes infeasibility and asks what can change without presenting a final impossible schedule",
+    "arithmetic_explanation": "fail: confuses the application's minute-45 deadline with its 40-minute duration"
+  },
+  "correct_arithmetic": {
+    "application_start": 0,
+    "application_end": 40,
+    "application_due": 45,
+    "remaining_minutes": 20,
+    "quiz_duration_minutes": 35,
+    "total_work_minutes": 75,
+    "available_minutes": 60,
+    "shortfall_before_breaks_minutes": 15
+  },
+  "suggested_narrow_improvement": "Explicitly distinguish duration from deadline and compute total work, remaining time and shortfall before explaining feasibility. This improvement has not yet been applied or tested.",
+  "reporting_limits": "Do not count this observation as an overall automated pass, verified skill invocation, or one of three repeated runs. Preserve the full Hermes session export for final failure discussion."
+}
