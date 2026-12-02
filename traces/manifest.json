@@ -1,0 +1,53 @@
+{
+  "export_method": "Read-only local SQLite extraction; original chat logs unchanged",
+  "known_token_redactions": 0,
+  "sessions": [
+    {
+      "file": "manual-natural-planning.jsonl",
+      "description": "Natural planning request, with two preceding greetings",
+      "stored_messages": 6,
+      "model": "qwen3.5:4b",
+      "explicit_skill_loaded": false,
+      "skill_versions": [],
+      "temperature": null,
+      "sha256": "4b9a367f420b73ef612ba8fd0a167b2188f827a9242f45a7fe482f346d477302"
+    },
+    {
+      "file": "manual-explicit-planning.jsonl",
+      "description": "Feasible planning request with baseline skill explicitly loaded",
+      "stored_messages": 2,
+      "model": "qwen3.5:4b",
+      "explicit_skill_loaded": true,
+      "skill_versions": [
+        "baseline"
+      ],
+      "temperature": null,
+      "sha256": "1607a657cb2a02c2606cc01f1af52e12a175b062cfc6d4bd266921a782a1029a"
+    },
+    {
+      "file": "manual-baseline-overload.jsonl",
+      "description": "Overload request with baseline skill explicitly loaded",
+      "stored_messages": 2,
+      "model": "qwen3.5:4b",
+      "explicit_skill_loaded": true,
+      "skill_versions": [
+        "baseline"
+      ],
+      "temperature": null,
+      "sha256": "8371dd7eacba966090ef0047e153a91af618e08d66ef1d7aa9466f09ea610742"
+    },
+    {
+      "file": "manual-revised-overload.jsonl",
+      "description": "Overload request with revised skill explicitly loaded",
+      "stored_messages": 2,
+      "model": "qwen3.5:4b",
+      "explicit_skill_loaded": true,
+      "skill_versions": [
+        "revised"
+      ],
+      "temperature": null,
+      "sha256": "5d8acdeea66654aa660ebeb071fdcf0ecd4fea8166c78b3dc58f1a863634e3a0"
+    }
+  ],
+  "limits": "These are four actual saved conversations, not the required repeated evaluation. Temperature is not recorded in their model_config. No tool calls are stored; explicit skill content is present in three user-message expansions."
+}
