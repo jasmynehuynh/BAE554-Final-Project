@@ -157,34 +157,27 @@ Class notes and comparison are pending.
 
 ## 9. How to run
 
-Keep Ollama running and launch the installed model through Hermes Desktop:
+Use the Hermes and Ollama setup from class, with this project's skill installed.
+
+1. Open Ollama.
+2. Open Windows Terminal and run:
 
 ```powershell
 ollama launch hermes-desktop --model qwen3.5:4b
 ```
 
-The skill file belongs in `daily-task-prioritizer/SKILL.md` under the active
-Hermes profile's skills directory. The working Windows installation used
-`%LOCALAPPDATA%\hermes\skills\daily-task-prioritizer\SKILL.md`.
-Confirm the active home/profile and actual context with `ollama ps`.
-Start a fresh conversation and invoke `/daily-task-prioritizer` with the task
-request. Save the full session export, including tool activity.
+3. In Hermes, open a new chat and confirm the model is `qwen3.5:4b`.
+4. Type `/daily-task-prioritizer`, followed by your tasks, deadlines, importance,
+   estimated durations and available time.
 
-From this repository, with Python 3 available:
+To test the checker code and grade saved runs, open a terminal in the project
+folder and run these commands with Python 3:
 
 ```powershell
 python -m unittest discover -s eval -p test_checks.py -v
 python eval/grade.py
 ```
 
-For structured runs, use `eval/response_format.txt` plus the case request.
-Create `work/` for local response/export files. The following example records
-an already completed real run; substitute its actual model and temperature:
-
-```powershell
-python eval/record_run.py --case 01_basic --repeat 1 --model qwen3.5:4b --temperature 0.7 --response work/response.txt --trace work/hermes-export.json
-```
-
-Repeat each case at least three times at a verified positive temperature.
-`record_run.py` does not invoke Hermes. A fully automated agent runner is not
-implemented; confirm the full specification's runner requirements.
+Instructions for running and saving the repeated test cases are in
+[eval/README.txt](eval/README.txt). The grader checks saved runs; it does not
+send requests to Hermes.
