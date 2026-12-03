@@ -9,3 +9,8 @@ __pycache__/
 *.pyc
 .venv/
 work/
+*.env
+auth.json
+venv/
+.ipynb_checkpoints/
+.DS_Store
