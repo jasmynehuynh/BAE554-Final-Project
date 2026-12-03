@@ -1,12 +1,16 @@
 ---
 name: daily-task-prioritizer
 description: >-
-  Organizes daily tasks based on deadlines, importance, and available time.
-  Use when a user feels overwhelmed, has multiple assignments or responsibilities,
-  or needs help planning their day, even if they do not explicitly ask for a schedule.
+  Organizes an environmental sampling day using supplied tasks, deadlines,
+  importance, durations, and available time. Use when a student or field worker
+  needs help prioritizing sampling work or feels overwhelmed by sampling duties.
 ---
 
 # Daily Task Prioritizer
+
+Plan the user's environmental sampling workday. Use the tasks and constraints
+they supply; do not invent sampling procedures, holding times, safety thresholds
+or field conditions. Ask about missing requirements that affect the plan.
 
 ## Gather
 
@@ -37,6 +41,19 @@ estimate a duration, label it as an estimate and explain the assumption.
      block's end. Check that stated totals and buffers agree with the blocks.
    - Check deadlines separately: fitting the total work into the available
      window does not establish that every individual deadline can be met.
+
+## Calculation tool
+
+Use the results of `calculate_time` to verify known durations, available time,
+mandatory-work shortfall and deadline order before making numerical planning
+claims. The evaluation harness runs this read-only calculation automatically
+when durations are known and supplies its result. In an interactive host that
+exposes the function, supply the user's numeric facts without changing them.
+A missing duration must be clarified rather than invented for the tool.
+If a tool reports invalid input, correct it from the supplied facts or ask the
+user. Tool results provide arithmetic, not permission to change commitments.
+If this tool is unavailable in an interactive host, do not claim tool-based
+verification. The evaluation notebook supplies this read-only tool explicitly.
 
 ## Report
 
