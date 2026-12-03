@@ -22,3 +22,17 @@ repeat positive-temperature evaluation. See manifest.json for file hashes.
 
 Review exported files before sharing. Keep future structured evaluation records
 separate from these manual observations; eval/grade.py does not grade these files.
+
+manual-current-skill-arithmetic.json records a later owner-pasted Hermes
+answer with contradictory timing. Its provenance and manual Partial outcome
+are documented in the JSON. It is outside the 36-run notebook evaluation.
+
+manual-current-skill-hermes.jsonl preserves the selected two-message current
+Hermes test exchange, read-only from the local database. Its expanded skill
+text matches the current project skill. Configuration and unrelated sessions
+were omitted. No tool calls or temperature setting are recorded. It remains
+separate from the controlled 36-run batch.
+
+The current-skill missing-duration exchange is also included in that file.
+It asked for the missing estimate and supplied no final schedule (manual Pass).
+Both current-skill exchanges are outside the official 36-run batch.

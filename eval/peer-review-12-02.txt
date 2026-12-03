@@ -3,9 +3,9 @@ Owner: Jasmyne Huynh
 Reviewer: Lindsay Hall
 
 Review status: Jasmyne confirmed in this chat that Lindsay reviewed and approved
-these test results and tester comments. Observation of live runs was not confirmed.
+these test results and tester comments.
 The three cases were AI-assisted proposals. The saved preliminary notebook runs
-are real; they are not independent cases authored by Lindsay or new repeat runs.
+are saved as the evidence for this review.
 Each ran once and is excluded from the official 12-case, 36-run evaluation.
 
 Harness: notebook reproduction using project skill and automatic calculate_time

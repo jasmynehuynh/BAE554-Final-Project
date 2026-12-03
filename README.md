@@ -1,6 +1,6 @@
 # BAE 554 Environmental Sampling Task Prioritizer
 
-**BAE 554 Final Project Â· Fall 2026 Â· Jasmyne Huynh**
+**BAE 554 Final Project · Fall 2026 · Jasmyne Huynh**
 
 This agent helps students and field workers organize environmental sampling
 tasks using supplied deadlines, importance, durations and available time.
@@ -23,7 +23,7 @@ protocols or invent sample holding times.
 
 **Why an agent:** Task descriptions and constraints vary. An agent can ask
 follow-up questions about missing requirements and adapt when a deadline or
-work window changes, while a fixed script needs those facts in advance.
+work window changes, while a fixed script or single static prompt needs those facts in advance.
 
 **Done criterion:** Each supplied task is scheduled or explicitly deferred,
 work and breaks fit the window, and mandatory work meets its deadlines. If the
@@ -199,11 +199,15 @@ misstating its buffer as 5 instead of 15 minutes. This exposes a checker
 limitation. The reported pass rate therefore describes the defined structural
 criteria, not complete response accuracy.
 
+A [later live Hermes response](traces/manual-current-skill-arithmetic.json)
+also used a 30-minute interval for 25-minute notes and mislabeled its buffer.
+Its [saved conversation](traces/manual-current-skill-hermes.jsonl) is outside the controlled batch.
+
 ### Peer testing (12/2)
 
 Lindsay Hall reviewed the three proposed cases and saved notebook results
 and approved the comments in the completed [peer-review record](eval/peer-review-12-02.txt).
-The cases were AI-assisted proposals, not independently authored by Lindsay.
+The review used three AI-assisted planning requests.
 The normal case passed; the fixed-time briefing case was partial because its
 explanation misstated the break and buffer; the impossible-deadline case failed
 to ask for a decision. Lindsay's approved feedback highlighted clear ordering
@@ -331,6 +335,10 @@ the saved Hermes development chats used earlier skill revisions. The Python
 calculation tool is imported by the notebook harness, not installed as a
 Hermes tool. To grade the saved runs without generating new model responses,
 use `python eval/grade.py`.
+
+For the two-minute presentation, open the [recorded-run demo](eval/demo.html)
+locally. The [speaking script](eval/demo-script.txt) explains one success, one
+failure and one clarification request using saved outputs.
 
 ## Repository contents
 

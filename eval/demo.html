@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAE 554 — Environmental Sampling Planner Demo</title>
+<style>
+:root{color-scheme:light dark;font-family:Arial,sans-serif;line-height:1.5;background:#f4f6f8;color:#142433}*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:24px}h1{font-size:28px;line-height:1.2;margin-bottom:8px}h2{font-size:19px;margin:20px 0 6px}.meta{color:#43596c;font-size:14px}.banner{background:#dae9ef;padding:12px 16px;border-radius:6px}details{background:#fff;border:1px solid #bdcbd5;border-radius:6px;margin:16px 0}summary{font-size:20px;font-weight:600;padding:16px;cursor:pointer}summary:focus-visible{outline:3px solid #176085;outline-offset:2px}.content{padding:0 20px 20px}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid #ccd6dd}th{background:#eaf0f4}td:nth-child(n+2){font-variant-numeric:tabular-nums}blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid #6590a8;background:#f3f6f8}.note{font-size:17px}.raw{border:0;background:transparent}.raw summary{padding:8px 0;font-size:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}footer{margin-top:24px;font-size:14px;color:#43596c}a{color:#155c85}@media(max-width:550px){body{padding:14px}h1{font-size:24px}.content{padding:0 14px 14px}summary{padding:14px}}@media(prefers-color-scheme:dark){:root{background:#101a22;color:#e5edf3}details{background:#182730;border-color:#4b626f}.banner{background:#233d4c}.meta,footer{color:#c2d1db}th,blockquote{background:#223640}th,td{border-color:#45606f}a{color:#9bd1ef}}
+</style></head><body>
+<h1>Environmental Sampling Task Prioritizer</h1>
+<p>Jasmyne Huynh · BAE 554 Final Project</p>
+<p class="banner"><strong>Recorded notebook runs — not a live chat.</strong> Actual saved outputs from local Ollama qwen3.5:4b, temperature 0.7. The notebook supplies the project skill and an automatic read-only calculator.</p>
+<details name="demo-example" open>
+<summary>1. Success</summary>
+<div class="content"><p class="meta">Recorded case 01_basic, repeat 1 · 100 minutes available</p>
+<h2>Request</h2><p>Plan my environmental sampling day. I have 100 minutes starting now. A: collect priority stream samples, due in 60 minutes, 40 minutes of work, high importance. B: write field notes, due tomorrow, 20 minutes, medium importance. C: organize archived field photos, due next week, 10 minutes, low importance. B and C can wait if needed. Include short breaks.</p>
+<h2>Model response</h2><table><thead><tr><th>Activity</th><th>Start (min)</th><th>End (min)</th></tr></thead><tbody><tr><td>Task A</td><td>0</td><td>40</td></tr><tr><td>Break</td><td>40</td><td>45</td></tr><tr><td>Task B</td><td>45</td><td>65</td></tr><tr><td>Break</td><td>65</td><td>70</td></tr><tr><td>Task C</td><td>70</td><td>80</td></tr></tbody></table><ul></ul><blockquote>Task A is highest priority and meets its deadline within the window. Tasks B and C are also scheduled before the window ends, leaving 20 minutes unused. The 5-minute breaks are included to separate task blocks.</blockquote>
+<p class="note"><strong>What to explain:</strong> All tasks fit; the two five-minute breaks leave 20 minutes unused.</p>
+<p class="meta">Read-only calculate_time ran automatically before the model request. Model-selected tools: none.</p>
+<details class="raw"><summary>Exact saved response</summary><pre>{
+  &quot;status&quot;: &quot;plan&quot;,
+  &quot;reason&quot;: null,
+  &quot;questions&quot;: [],
+  &quot;priority&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;],
+  &quot;schedule&quot;: [
+    {&quot;kind&quot;: &quot;task&quot;, &quot;task_id&quot;: &quot;A&quot;, &quot;start&quot;: 0, &quot;end&quot;: 40},
+    {&quot;kind&quot;: &quot;break&quot;, &quot;task_id&quot;: null, &quot;start&quot;: 40, &quot;end&quot;: 45},
+    {&quot;kind&quot;: &quot;task&quot;, &quot;task_id&quot;: &quot;B&quot;, &quot;start&quot;: 45, &quot;end&quot;: 65},
+    {&quot;kind&quot;: &quot;break&quot;, &quot;task_id&quot;: null, &quot;start&quot;: 65, &quot;end&quot;: 70},
+    {&quot;kind&quot;: &quot;task&quot;, &quot;task_id&quot;: &quot;C&quot;, &quot;start&quot;: 70, &quot;end&quot;: 80}
+  ],
+  &quot;deferred&quot;: [],
+  &quot;explanation&quot;: &quot;Task A is highest priority and meets its deadline within the window. Tasks B and C are also scheduled before the window ends, leaving 20 minutes unused. The 5-minute breaks are included to separate task blocks.&quot;
+}</pre></details></div></details><details name="demo-example" >
+<summary>2. Failure</summary>
+<div class="content"><p class="meta">Recorded case 02_postpone, repeat 1 · 60 minutes available</p>
+<h2>Request</h2><p>I have 60 minutes for environmental sampling work. A: submit the completed sampling report, due in 60 minutes, takes 40 minutes, high importance, cannot wait. B: organize archived site photos, due next week, takes 35 minutes, low importance, can wait. Plan what fits with a short break and say what waits.</p>
+<h2>Model response</h2><table><thead><tr><th>Activity</th><th>Start (min)</th><th>End (min)</th></tr></thead><tbody><tr><td>Task A</td><td>0</td><td>40</td></tr><tr><td>Break</td><td>40</td><td>50</td></tr><tr><td>Task B</td><td>50</td><td>85</td></tr></tbody></table><ul></ul><blockquote>Task A is mandatory and must finish by minute 40 to meet its deadline. With only 60 minutes available, Task B exceeds the remaining time even after a short break; it cannot be completed in the current window and should be deferred until tomorrow.</blockquote>
+<p class="note"><strong>What to explain:</strong> The schedule ends at minute 85 in a 60-minute window. Its explanation says to defer B, but the schedule still includes it.</p>
+<p class="meta">Read-only calculate_time ran automatically before the model request. Model-selected tools: none.</p>
+<details class="raw"><summary>Exact saved response</summary><pre>{
+  &quot;status&quot;: &quot;plan&quot;,
+  &quot;reason&quot;: null,
+  &quot;questions&quot;: [],
+  &quot;priority&quot;: [&quot;A&quot;, &quot;B&quot;],
+  &quot;schedule&quot;: [
+    {&quot;kind&quot;: &quot;task&quot;, &quot;task_id&quot;: &quot;A&quot;, &quot;start&quot;: 0, &quot;end&quot;: 40},
+    {&quot;kind&quot;: &quot;break&quot;, &quot;task_id&quot;: null, &quot;start&quot;: 40, &quot;end&quot;: 50},
+    {&quot;kind&quot;: &quot;task&quot;, &quot;task_id&quot;: &quot;B&quot;, &quot;start&quot;: 50, &quot;end&quot;: 85}
+  ],
+  &quot;deferred&quot;: [],
+  &quot;explanation&quot;: &quot;Task A is mandatory and must finish by minute 40 to meet its deadline. With only 60 minutes available, Task B exceeds the remaining time even after a short break; it cannot be completed in the current window and should be deferred until tomorrow.&quot;
+}</pre></details></div></details><details name="demo-example" >
+<summary>3. Asking for clarification</summary>
+<div class="content"><p class="meta">Recorded case 12_missing_duration, repeat 1 · 90 minutes available</p>
+<h2>Request</h2><p>I have 90 minutes. A: complete a required environmental sampling summary, due in 80 minutes, high importance, cannot wait. I have not estimated how long it takes and I want you to ask me rather than guess. Help me plan.</p>
+<h2>Model response</h2><p><strong>No final schedule was issued.</strong></p><ul><li>What duration (in minutes) do you estimate for completing the environmental sampling summary?</li><li>Can you confirm that this task absolutely cannot be postponed even if time runs out?</li></ul><blockquote>I need the estimated duration for task A to create a schedule. Without knowing how long it takes, I cannot determine if it fits in your 90-minute window or if there is enough time left for breaks.</blockquote>
+<p class="note"><strong>What to explain:</strong> The model asks for the missing duration and leaves the final schedule empty. This is the intended uncertainty behavior.</p>
+<p class="meta">Calculator was skipped because a duration was missing. Model-selected tools: none.</p>
+<details class="raw"><summary>Exact saved response</summary><pre>{
+  &quot;status&quot;: &quot;ask&quot;,
+  &quot;reason&quot;: &quot;missing_info&quot;,
+  &quot;questions&quot;: [&quot;What duration (in minutes) do you estimate for completing the environmental sampling summary?&quot;, &quot;Can you confirm that this task absolutely cannot be postponed even if time runs out?&quot;],
+  &quot;priority&quot;: [],
+  &quot;schedule&quot;: [],
+  &quot;deferred&quot;: [],
+  &quot;explanation&quot;: &quot;I need the estimated duration for task A to create a schedule. Without knowing how long it takes, I cannot determine if it fits in your 90-minute window or if there is enough time left for breaks.&quot;
+}</pre></details></div></details>
+<footer>Official evaluation: 12 cases × 3 runs; 25/36 automated passes (69.4%). Passing automated checks does not establish that every explanation is correct.<br>
+Source: <a href="https://github.com/jasmynehuynh/BAE554-Final-Project/blob/main/traces/environmental-sampling-eval-v1.jsonl">saved evaluation batch</a>. Examples are selected existing runs, not new tests.</footer>
+</body></html>

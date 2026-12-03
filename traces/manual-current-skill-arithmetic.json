@@ -1,0 +1,42 @@
+{
+  "kind": "owner_pasted_hermes_observation",
+  "recorded_date": "2026-12-03",
+  "harness": "Hermes Desktop; response pasted by the owner into this chat",
+  "request_provided_for_manual_test": "/daily-task-prioritizer I have 90 minutes for environmental sampling work. Collecting stream samples takes 40 minutes, is due in 60 minutes, and is high importance. Writing field notes takes 25 minutes, is due tomorrow, and is medium importance. Include a five-minute break. Help me plan.",
+  "response_as_pasted_markdown": "**Prioritized Schedule (90 minutes total)**\n\n1. **Stream sampling** — 40 min, due in 60 min, high importance → Start at minute 0, finish at minute 40\n2. **Break** — 5 min → Minute 40–45\n3. **Field notes** — 25 min, due tomorrow, medium importance → Start at minute 50, finish at minute 75\n\n| Time | Activity | Duration | Cumulative End |\n|------|----------|----------|-----------------|\n| 0:00 | Stream sampling | 40 min | 0:40 |\n| 0:40–0:45 | Break | 5 min | 0:45 |\n| 0:45–1:15 | Field notes | 25 min | 1:15 |\n\n**Unused time:** 15 minutes (1:15–1:45)\n**Both deadlines met:** Stream samples finish before due at minute 60; field notes due tomorrow with buffer.",
+  "model_displayed_before_test": "qwen3.5:4b",
+  "temperature": null,
+  "tool_calls_observed": null,
+  "full_hermes_trace_available": false,
+  "provenance": "Owner-pasted answer with Markdown formatting normalized. This is a manual observation, not a full Hermes trace or a controlled notebook run.",
+  "installed_skill_sha256_verified_before_test": "6076d17e0b6f14f8ca4266b479154a309bc103bccd4a7810ac9e2aa2a78ea10a",
+  "skill_expansion_in_this_conversation_verified": true,
+  "included_in_official_36_run_batch": false,
+  "manual_outcome": "Partial",
+  "first_broken_step": "grounding / timing arithmetic",
+  "observations": [
+    "Sampling was correctly prioritized and finishes before minute 60.",
+    "The prose starts field notes at minute 50, leaving a five-minute gap after the break.",
+    "The table gives field notes minutes 45–75, a 30-minute interval instead of the supplied 25 minutes.",
+    "The unused-time interval 1:15–1:45 spans 30 minutes, despite being labeled 15, and ends at minute 105 instead of minute 90."
+  ],
+  "one_correct_schedule": [
+    {
+      "activity": "sampling",
+      "start": 0,
+      "end": 40
+    },
+    {
+      "activity": "break",
+      "start": 40,
+      "end": 45
+    },
+    {
+      "activity": "field notes",
+      "start": 45,
+      "end": 70
+    }
+  ],
+  "correct_unused_minutes": 20,
+  "supporting_saved_conversation": "manual-current-skill-hermes.jsonl"
+}

@@ -1,0 +1,33 @@
+Two-minute demo — Jasmyne Huynh
+
+Before class: open eval/demo.html in your browser. It works offline. These are
+actual saved notebook outputs, not a live Hermes chat or newly generated runs.
+Use the three expandable examples in order.
+
+0:00–0:20 — Task and setup
+“My agent helps students or field workers plan an environmental sampling day.
+It uses their tasks, deadlines, importance, durations and available time.
+I used qwen3.5:4b through Ollama. These recorded notebook tests supply my custom
+skill and a read-only calculator automatically.”
+
+0:20–0:55 — Open Success
+“This user had 100 minutes. The agent scheduled sampling first, then field
+notes and archived photos. It preserved each duration and met the deadlines.
+The schedule ends at minute 80, with ten minutes of breaks and 20 minutes unused.”
+
+0:55–1:30 — Open Failure
+“Here the user has only 60 minutes. The agent correctly explains that photo
+organizing should wait, but still schedules it until minute 85. That is a
+grounding failure: the schedule contradicts both the available time and its
+explanation. My schedule checker caught it.”
+
+1:30–1:50 — Open Asking for clarification
+“When a required task has no duration, the intended behavior is to ask instead
+of guess. This saved run asks for the duration and does not issue a final plan.
+Other cases show that the stop rule is not always followed.”
+
+1:50–2:00 — Results and next improvement
+“Across 12 cases with three runs each, 25 of 36 passed the automated checks.
+My next improvement is a stronger feasibility stop check and checking whether
+the explanation agrees with the schedule.”
+
