@@ -1,0 +1,10 @@
+{
+  "endpoint": "http://127.0.0.1:11434/api/chat",
+  "model": "qwen3.5:4b",
+  "temperature": 0.7,
+  "think": false,
+  "context_length": 65536,
+  "max_output_tokens": 1024,
+  "calculator_mode": "automatic_read_only_preflight",
+  "request_timeout_seconds": 300
+}

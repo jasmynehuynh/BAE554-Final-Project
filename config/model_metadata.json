@@ -1,0 +1,33 @@
+{
+  "collected_at_utc": "2026-12-02T18:01:56.190625+00:00",
+  "model": "qwen3.5:4b",
+  "details": {
+    "parent_model": "model.gguf",
+    "format": "gguf",
+    "family": "qwen35",
+    "families": [
+      "qwen35"
+    ],
+    "parameter_size": "4.2B",
+    "quantization_level": "Q4_K_M",
+    "runner": "llamacpp"
+  },
+  "parameters": "top_k                          20\ntop_p                          0.95\npresence_penalty               1.5\ntemperature                    1",
+  "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "architecture_context_tokens": 262144,
+  "running_observation": [
+    {
+      "name": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "context_length": 65536,
+      "size": 5672827615,
+      "size_vram": 0
+    }
+  ],
+  "note": "Read-only metadata snapshot during the batch. Model defaults are overridden by options recorded in each evaluation request."
+}

@@ -1,6 +1,11 @@
-Hermes configuration still needs to be added
+Configuration files
 
-Add a reviewed copy of the actual active Hermes configuration with keys,
-tokens, passwords and other secrets removed. Do not copy .env files or the
-entire Hermes home directory. Verify settings against the actual evaluation
-runs. No actual configuration copy is included yet.
+hermes_config.sanitized.yaml is a copy of the actual local Hermes configuration.
+Credential fields and known credential values were redacted before saving.
+No .env file, credential store or authentication/session-token file was copied.
+Do not copy the redacted values back into a working account configuration.
+
+eval_config.json contains the actual controlled notebook-evaluation settings.
+Its temperature, context length and other options are recorded in each request.
+These settings apply to the notebook reproduction, not necessarily to a Hermes
+Desktop session. The earlier manual Hermes logs did not record temperature.
