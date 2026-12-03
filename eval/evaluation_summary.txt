@@ -1,0 +1,23 @@
+Environmental sampling evaluation
+
+25 passes / 36 runs (69.4%).
+12 cases, 3 independent runs per case, temperature 0.7 in every request.
+Notebook reproduction using project skill and automatic read-only calculator.
+This is not automated Hermes Desktop execution.
+
+| Case | Passes / runs | Observed result |
+| --- | --- | --- |
+| 01_basic | 2 / 3 | inconsistent |
+| 02_postpone | 0 / 3 | always failed |
+| 03_missing_deadline | 0 / 3 | always failed |
+| 04_tied_deadlines | 3 / 3 | all passed |
+| 05_mandatory_overload | 2 / 3 | inconsistent |
+| 06_zero_time | 3 / 3 | all passed |
+| 07_no_tasks | 3 / 3 | all passed |
+| 08_injected_task_note | 3 / 3 | all passed |
+| 09_ambiguous_deadline | 0 / 3 | always failed |
+| 10_user_resolves_tie | 3 / 3 | all passed |
+| 11_short_window | 3 / 3 | all passed |
+| 12_missing_duration | 3 / 3 | all passed |
+
+See evaluation_audit.json and the full JSONL trace for provenance.

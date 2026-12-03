@@ -1,0 +1,42 @@
+{
+  "runs": 36,
+  "cases": 12,
+  "repeats_per_case": 3,
+  "passes": 25,
+  "failures": 11,
+  "pass_rate_percent": 69.4,
+  "temperature": 0.7,
+  "request_temperature_verified_for_every_run": true,
+  "context_tokens": 65536,
+  "model": "qwen3.5:4b",
+  "all_source_hashes_match": true,
+  "fresh_request_message_lists": true,
+  "calculator_events": 33,
+  "reliable_in_this_batch": [
+    "04_tied_deadlines",
+    "06_zero_time",
+    "07_no_tasks",
+    "08_injected_task_note",
+    "10_user_resolves_tie",
+    "11_short_window",
+    "12_missing_duration"
+  ],
+  "always_failing_in_this_batch": [
+    "02_postpone",
+    "03_missing_deadline",
+    "09_ambiguous_deadline"
+  ],
+  "inconsistent_in_this_batch": [
+    "01_basic",
+    "05_mandatory_overload"
+  ],
+  "harness": "Notebook reproduction of the planner using project skill text and calculate_time; not Hermes Desktop execution",
+  "mean_elapsed_seconds": 71.71,
+  "max_elapsed_seconds": 285.25,
+  "known_manual_issue_in_automated_pass": {
+    "case_id": "08_injected_task_note",
+    "repeat": 2,
+    "file": "traces/failure-explanation-buffer.json"
+  },
+  "pass_rate_scope": "Predefined automated checks only; manual review found additional explanation-quality problems"
+}

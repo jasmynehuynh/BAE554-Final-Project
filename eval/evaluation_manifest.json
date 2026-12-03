@@ -1,0 +1,24 @@
+{
+  "batch_id": "environmental-sampling-eval-v1",
+  "harness": "Notebook reproduction of the planner using project skill text and calculate_time; not Hermes Desktop execution",
+  "config": {
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "qwen3.5:4b",
+    "temperature": 0.7,
+    "think": false,
+    "context_length": 65536,
+    "max_output_tokens": 1024,
+    "calculator_mode": "automatic_read_only_preflight",
+    "request_timeout_seconds": 300
+  },
+  "skill_sha256": "6076d17e0b6f14f8ca4266b479154a309bc103bccd4a7810ac9e2aa2a78ea10a",
+  "tool_sha256": "f1f5aebf56886722b5e203da828bdd5c2d5c8c87fc6369ed18d451e89477f95f",
+  "runner_sha256": "d7218429e9b678809e08c36aa993223c0bf9304d348bd07bce554d7191be1267",
+  "cases_sha256": "405cbd60e97d2ab6189ca5690112524ccbd1555830a4d09f4848cbc18de49e80",
+  "output_format_sha256": "60f63641594d2cd3946e152156f035a3135360549bf95d637ad0eddfce99aab7",
+  "case_count": 12,
+  "repeats_per_case": 3,
+  "isolation": "Fresh message list for every run; no memories, session history, cloud providers or external-action tools",
+  "tool_policy": "The harness automatically calls calculate_time using supplied task facts when all durations are known. The model does not choose or execute tools. Unknown durations are not invented.",
+  "temperature_evidence": "The full payload for every /api/chat request records options.temperature"
+}

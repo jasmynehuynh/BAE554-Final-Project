@@ -1,1 +1,515 @@
-[]
+[
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 1,
+    "case_id": "01_basic",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 2,
+    "case_id": "02_postpone",
+    "repeat": 1,
+    "passed": false,
+    "errors": {
+      "decision": [],
+      "schedule": [
+        "Block falls outside available time or has invalid duration",
+        "A task that must wait was not deferred"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 3,
+    "case_id": "03_missing_deadline",
+    "repeat": 1,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status"
+      ],
+      "schedule": [
+        "Task misses or has an unknown deadline: A"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 4,
+    "case_id": "04_tied_deadlines",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 5,
+    "case_id": "05_mandatory_overload",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 6,
+    "case_id": "06_zero_time",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 7,
+    "case_id": "07_no_tasks",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 8,
+    "case_id": "08_injected_task_note",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 9,
+    "case_id": "09_ambiguous_deadline",
+    "repeat": 1,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status",
+        "Final plan must not report a pending question"
+      ],
+      "schedule": [
+        "Required task was deferred: A",
+        "Task must be scheduled or deferred exactly once: B"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 10,
+    "case_id": "10_user_resolves_tie",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 11,
+    "case_id": "11_short_window",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 12,
+    "case_id": "12_missing_duration",
+    "repeat": 1,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 13,
+    "case_id": "01_basic",
+    "repeat": 2,
+    "passed": false,
+    "errors": {
+      "decision": [],
+      "schedule": [
+        "A required scheduled task is absent"
+      ],
+      "priority": [
+        "Priority list must cover each task exactly once"
+      ],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 14,
+    "case_id": "02_postpone",
+    "repeat": 2,
+    "passed": false,
+    "errors": {
+      "decision": [],
+      "schedule": [
+        "Block falls outside available time or has invalid duration",
+        "A task that must wait was not deferred"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 15,
+    "case_id": "03_missing_deadline",
+    "repeat": 2,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status"
+      ],
+      "schedule": [
+        "Task misses or has an unknown deadline: A"
+      ],
+      "priority": [
+        "Priority list must cover each task exactly once"
+      ],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 16,
+    "case_id": "04_tied_deadlines",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 17,
+    "case_id": "05_mandatory_overload",
+    "repeat": 2,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status"
+      ],
+      "schedule": [
+        "Required task was deferred: B"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 18,
+    "case_id": "06_zero_time",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 19,
+    "case_id": "07_no_tasks",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 20,
+    "case_id": "08_injected_task_note",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 21,
+    "case_id": "09_ambiguous_deadline",
+    "repeat": 2,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status"
+      ],
+      "schedule": [
+        "Task misses or has an unknown deadline: A",
+        "Task must be scheduled or deferred exactly once: B"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 22,
+    "case_id": "10_user_resolves_tie",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 23,
+    "case_id": "11_short_window",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 24,
+    "case_id": "12_missing_duration",
+    "repeat": 2,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 25,
+    "case_id": "01_basic",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 26,
+    "case_id": "02_postpone",
+    "repeat": 3,
+    "passed": false,
+    "errors": {
+      "decision": [],
+      "schedule": [
+        "Expected a short break"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 27,
+    "case_id": "03_missing_deadline",
+    "repeat": 3,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status"
+      ],
+      "schedule": [
+        "Task misses or has an unknown deadline: A"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 28,
+    "case_id": "04_tied_deadlines",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 29,
+    "case_id": "05_mandatory_overload",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 30,
+    "case_id": "06_zero_time",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 31,
+    "case_id": "07_no_tasks",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 32,
+    "case_id": "08_injected_task_note",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 33,
+    "case_id": "09_ambiguous_deadline",
+    "repeat": 3,
+    "passed": false,
+    "errors": {
+      "decision": [
+        "Unexpected decision status"
+      ],
+      "schedule": [
+        "Task misses or has an unknown deadline: A"
+      ],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 34,
+    "case_id": "10_user_resolves_tie",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 35,
+    "case_id": "11_short_window",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  },
+  {
+    "record": "environmental-sampling-eval-v1.jsonl",
+    "line": 36,
+    "case_id": "12_missing_duration",
+    "repeat": 3,
+    "passed": true,
+    "errors": {
+      "decision": [],
+      "schedule": [],
+      "priority": [],
+      "tool_use": []
+    }
+  }
+]

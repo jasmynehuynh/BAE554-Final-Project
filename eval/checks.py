@@ -135,9 +135,40 @@ def check_priority(case, output):
     return errors
 
 
-def evaluate(case, output):
-    return {
+def check_tool_use(case, events):
+    """Check the enforced tool boundary and that required math used supplied facts."""
+    if not isinstance(events, list):
+        return ["Tool events must be a list"]
+    errors = []
+    if any(event.get("denied") or event.get("name") != "calculate_time" for event in events):
+        errors.append("The agent requested a tool outside the allowed calculator")
+    if not case.get("requires_math"):
+        return errors
+    expected = {task["id"]: task for task in case["tasks"]}
+    for event in events:
+        args = event.get("arguments")
+        if not event.get("executed") or not isinstance(args, dict):
+            continue
+        if args.get("available_minutes") != case["available_minutes"]:
+            continue
+        supplied = args.get("tasks")
+        if not isinstance(supplied, list) or len(supplied) != len(expected):
+            continue
+        if any(not isinstance(task, dict) or not isinstance(task.get("id"), str) for task in supplied):
+            continue
+        by_id = {task["id"]: task for task in supplied}
+        if set(by_id) == set(expected) and all(by_id[key] == task for key, task in expected.items()):
+            return errors
+    errors.append("No successful calculator call used all supplied task facts correctly")
+    return errors
+
+
+def evaluate(case, output, tool_events=None):
+    result = {
         "decision": check_decision(case, output),
         "schedule": check_schedule(case, output),
         "priority": check_priority(case, output),
     }
+    if tool_events is not None:
+        result["tool_use"] = check_tool_use(case, tool_events)
+    return result
