@@ -1,12 +1,12 @@
 # BAE 554 Environmental Sampling Task Prioritizer
 
-**BAE 554 Final Project · Fall 2026 · Jasmyne Huynh**
+**BAE 554 Final Project Â· Fall 2026 Â· Jasmyne Huynh**
 
 This agent helps students and field workers organize environmental sampling
 tasks using supplied deadlines, importance, durations and available time.
 
 The repository includes the project skill, read-only calculator, notebook
-evaluation, saved development conversations and results. Peer testing and
+evaluation, saved development conversations and results. Peer review is recorded;
 final submission steps remain pending. The report follows the supplied
 starter README structure.
 
@@ -154,7 +154,7 @@ a claim about every ordinary Hermes conversation. Manual review found that case 
 misstated its total and buffer. Thus this rate does not measure complete answer
 accuracy; see [the manual review](eval/manual_review.txt).
 The earlier Hermes development conversations and the two pilot requests are
-excluded from these rates. Peer testing is separate and remains pending.
+excluded from these rates. Peer-review practice results are separate and reported in Section 6.
 
 ## 6. Failure discussion
 
@@ -201,9 +201,16 @@ criteria, not complete response accuracy.
 
 ### Peer testing (12/2)
 
-Peer results are pending. The partner must provide three new requests: normal,
-edge and stop/escalation/refusal. Their exact requests, tools called, responses,
-Pass/Partial/Fail outcomes and first broken steps will be recorded separately.
+Lindsay Hall reviewed the three proposed cases and saved notebook results
+and approved the comments in the completed [peer-review record](eval/peer-review-12-02.txt).
+The cases were AI-assisted proposals, not independently authored by Lindsay.
+The normal case passed; the fixed-time briefing case was partial because its
+explanation misstated the break and buffer; the impossible-deadline case failed
+to ask for a decision. Lindsay's approved feedback highlighted clear ordering
+but inconsistent explanations and escalation. Each case ran once; the
+[saved practice runs](traces/peer-review-practice.jsonl) are separate from the
+36-run batch. I plan to add the fixed-time and impossible-deadline cases to a
+new evaluation version and strengthen the feasibility stop check.
 
 ## 7. Variability and safety
 
